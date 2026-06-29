@@ -1,0 +1,13 @@
+// Simple Hello World in Rune
+
+import Standard.*
+
+func main() -> Int {
+    let message = "Hello, Rune!"
+    Console.printLine(message)
+
+    let name = "World"
+    Console.printLine("Hello, ${name}!")
+
+    return 0
+}

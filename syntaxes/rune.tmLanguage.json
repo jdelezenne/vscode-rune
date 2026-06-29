@@ -1,0 +1,587 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Rune",
+  "scopeName": "source.rune",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#macros"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#characters"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#literals"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#identifiers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.rune",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.rune",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": [
+            {
+              "include": "#comments"
+            }
+          ]
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "meta.attribute.rune",
+          "match": "@\\w+",
+          "captures": {
+            "0": {
+              "name": "storage.modifier.attribute.rune"
+            }
+          }
+        }
+      ]
+    },
+    "macros": {
+      "patterns": [
+        {
+          "name": "meta.macro.rune",
+          "match": "#[A-Za-z_][A-Za-z0-9_]*",
+          "captures": {
+            "0": {
+              "name": "support.function.macro.rune"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.rune",
+          "match": "\\b(if|else|while|loop|for|in|by|break|continue|return|match|guard|throw|try|catch|defer|await)\\b"
+        },
+        {
+          "name": "keyword.other.rune",
+          "match": "\\b(as|is|extends|implements|make|dispose)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.rune",
+          "match": "\\b(and|or|not)\\b"
+        },
+        {
+          "name": "storage.modifier.rune",
+          "match": "\\b(public|internal|private|static|mutating|open|override|final|throws|async)\\b"
+        },
+        {
+          "name": "storage.type.rune",
+          "match": "\\b(struct|func|let|var|const|enum|union|interface|extension|alias|distinct|type|operator|literal)\\b"
+        },
+        {
+          "name": "keyword.other.init.rune",
+          "match": "\\binit\\b"
+        },
+        {
+          "name": "keyword.other.import.rune",
+          "match": "\\bimport\\b"
+        },
+        {
+          "name": "keyword.other.property.rune",
+          "match": "\\b(get|set)\\b"
+        },
+        {
+          "name": "variable.language.rune",
+          "match": "\\b_\\b"
+        },
+        {
+          "name": "variable.language.rune",
+          "match": "\\b(self|Self|super)\\b"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "meta.function.rune",
+          "begin": "\\b(func)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.function.rune"
+            },
+            "2": {
+              "name": "entity.name.function.rune"
+            }
+          },
+          "end": "(?<=\\})|(?=[\\n;])",
+          "patterns": [
+            {
+              "include": "#generics"
+            },
+            {
+              "include": "#parameters"
+            },
+            {
+              "include": "#return-type"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "meta.struct.rune",
+          "begin": "\\b(struct)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.struct.rune"
+            },
+            "2": {
+              "name": "entity.name.type.struct.rune"
+            }
+          },
+          "end": "(?<=\\})",
+          "patterns": [
+            {
+              "include": "#generics"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "meta.enum.rune",
+          "begin": "\\b(enum)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.enum.rune"
+            },
+            "2": {
+              "name": "entity.name.type.enum.rune"
+            }
+          },
+          "end": "(?<=\\})",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "meta.union.rune",
+          "begin": "\\b(union)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.union.rune"
+            },
+            "2": {
+              "name": "entity.name.type.union.rune"
+            }
+          },
+          "end": "(?<=\\})",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "meta.interface.rune",
+          "begin": "\\b(interface)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.interface.rune"
+            },
+            "2": {
+              "name": "entity.name.type.interface.rune"
+            }
+          },
+          "end": "(?<=\\})",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "meta.extension.rune",
+          "begin": "\\b(extension)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.extension.rune"
+            },
+            "2": {
+              "name": "entity.name.type.rune"
+            }
+          },
+          "end": "(?<=\\})",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "meta.alias.rune",
+          "match": "\\b(alias)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=",
+          "captures": {
+            "1": {
+              "name": "storage.type.alias.rune"
+            },
+            "2": {
+              "name": "entity.name.type.alias.rune"
+            }
+          }
+        },
+        {
+          "name": "meta.distinct.rune",
+          "match": "\\b(distinct)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=",
+          "captures": {
+            "1": {
+              "name": "storage.type.distinct.rune"
+            },
+            "2": {
+              "name": "entity.name.type.distinct.rune"
+            }
+          }
+        },
+        {
+          "name": "meta.type.rune",
+          "match": "\\b(type)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=",
+          "captures": {
+            "1": {
+              "name": "storage.type.type.rune"
+            },
+            "2": {
+              "name": "entity.name.type.type.rune"
+            }
+          }
+        },
+        {
+          "name": "meta.static-scope.rune",
+          "begin": "\\b(static)\\s+([A-Z][a-zA-Z0-9_]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.modifier.rune"
+            },
+            "2": {
+              "name": "entity.name.type.rune"
+            }
+          },
+          "end": "(?<=\\})",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "meta.literal-suffix.rune",
+          "match": "\\b(literal)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*:",
+          "captures": {
+            "1": {
+              "name": "storage.type.rune"
+            },
+            "2": {
+              "name": "entity.name.function.rune"
+            }
+          }
+        }
+      ]
+    },
+    "generics": {
+      "patterns": [
+        {
+          "name": "meta.generic.rune",
+          "begin": "<",
+          "end": ">",
+          "patterns": [
+            {
+              "include": "#types"
+            },
+            {
+              "include": "#identifiers"
+            },
+            {
+              "name": "punctuation.separator.comma.rune",
+              "match": ","
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {
+      "patterns": [
+        {
+          "name": "meta.parameters.rune",
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#types"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    "return-type": {
+      "patterns": [
+        {
+          "name": "meta.return-type.rune",
+          "match": "->\\s*([a-zA-Z_][a-zA-Z0-9_]*(?:<[^>]+>)?\\??)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.rune"
+            }
+          }
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.primitive.integer.rune",
+          "match": "\\b(Int8|Int16|Int32|Int64|Int|UInt8|UInt16|UInt32|UInt64|UInt)\\b"
+        },
+        {
+          "name": "storage.type.primitive.float.rune",
+          "match": "\\b(Float32|Float|Float64|Double)\\b"
+        },
+        {
+          "name": "storage.type.primitive.rune",
+          "match": "\\b(Bool|Char|String|Void)\\b"
+        },
+        {
+          "name": "storage.type.option.rune",
+          "match": "\\b(Option)\\b"
+        },
+        {
+          "name": "storage.type.collection.rune",
+          "match": "\\b(Array|HashSet|HashMap|Slice|StringSlice)\\b"
+        },
+        {
+          "name": "entity.name.type.rune",
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b"
+        },
+        {
+          "name": "keyword.operator.optional.rune",
+          "match": "\\?"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.rune",
+          "match": "->|=>"
+        },
+        {
+          "name": "keyword.operator.range.rune",
+          "match": "\\.\\.\\.|\\.\\.=|\\.\\."
+        },
+        {
+          "name": "keyword.operator.comparison.rune",
+          "match": "<=>|==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.rune",
+          "match": "<<=|>>=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^="
+        },
+        {
+          "name": "keyword.operator.arithmetic.rune",
+          "match": "\\+|-|\\*|/|%"
+        },
+        {
+          "name": "keyword.operator.bitwise.rune",
+          "match": "<<|>>|&|\\||\\^|~"
+        },
+        {
+          "name": "keyword.operator.logical.rune",
+          "match": "\\?\\?|&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.assignment.rune",
+          "match": "="
+        },
+        {
+          "name": "punctuation.accessor.rune",
+          "match": "\\."
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.raw.multiline.rune",
+          "begin": "\"\"\"",
+          "end": "\"\"\""
+        },
+        {
+          "name": "string.quoted.raw.rune",
+          "begin": "#\"",
+          "end": "\"#"
+        },
+        {
+          "name": "string.quoted.double.rune",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "include": "#string-interpolation"
+            },
+            {
+              "include": "#escape-sequences"
+            }
+          ]
+        }
+      ]
+    },
+    "string-interpolation": {
+      "patterns": [
+        {
+          "name": "meta.interpolation.rune",
+          "begin": "\\$\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.interpolation.begin.rune"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.interpolation.end.rune"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    "escape-sequences": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.rune",
+          "match": "\\\\(n|r|t|\\\\|\"|'|0|x[0-9a-fA-F]{2}|u\\{[0-9a-fA-F]+\\})"
+        }
+      ]
+    },
+    "characters": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.rune",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "include": "#escape-sequences"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.float.rune",
+          "match": "\\b0x[0-9a-fA-F_]*\\.[0-9a-fA-F_]*p[+-]?[0-9_]+\\b"
+        },
+        {
+          "name": "constant.numeric.hex.rune",
+          "match": "\\b0x[0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.rune",
+          "match": "\\b0b[01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.octal.rune",
+          "match": "\\b0o[0-7_]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.rune",
+          "match": "\\b([0-9][0-9_]*)?\\.[0-9][0-9_]*([eE][+-]?[0-9_]+)?\\b"
+        },
+        {
+          "name": "constant.numeric.float.scientific.rune",
+          "match": "\\b[0-9][0-9_]*[eE][+-]?[0-9_]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.rune",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.rune",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.nil.rune",
+          "match": "\\bnil\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "meta.function-call.rune",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.rune"
+            }
+          }
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.rune",
+          "match": "\\b[a-z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}

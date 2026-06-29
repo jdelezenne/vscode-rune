@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "configurations": [
+    {
+      "name": "Run Rune File",
+      "type": "rune",
+      "request": "launch",
+      "program": "${file}",
+      "executablePath": "${config:rune.executablePath}",
+      "stopOnEntry": false,
+      "cwd": "${workspaceFolder}",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Run Current Rune File",
+      "type": "rune",
+      "request": "launch",
+      "program": "${file}",
+      "executablePath": "${config:rune.executablePath}",
+      "stopOnEntry": false,
+      "cwd": "${fileDirname}"
+    }
+  ]
+}

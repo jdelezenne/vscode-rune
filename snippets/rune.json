@@ -1,0 +1,559 @@
+{
+  "Function": {
+    "prefix": "func",
+    "body": [
+      "func ${1:name}(${2:params}) -> ${3:ReturnType} {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "Define a function"
+  },
+  "Main Function": {
+    "prefix": "main",
+    "body": [
+      "func main() -> Int {",
+      "\t${1:// code}",
+      "\treturn 0",
+      "}"
+    ],
+    "description": "Define the main function"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "\t${2:// fields}",
+      "}"
+    ],
+    "description": "Define a struct"
+  },
+  "Open Struct": {
+    "prefix": "openstruct",
+    "body": [
+      "open struct ${1:Name} {",
+      "\t${2:// fields and open methods}",
+      "}"
+    ],
+    "description": "Define an inheritable struct"
+  },
+  "Generic Struct": {
+    "prefix": "structg",
+    "body": [
+      "struct ${1:Name}<${2:T}> {",
+      "\t${3:// fields}",
+      "}"
+    ],
+    "description": "Define a generic struct"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Name} {",
+      "\t${2:case1}",
+      "\t${3:case2}",
+      "}"
+    ],
+    "description": "Define an enum"
+  },
+  "Enum with Raw Type": {
+    "prefix": "enumraw",
+    "body": [
+      "enum ${1:Name}: ${2:Int32} {",
+      "\t${3:case1} = ${4:0}",
+      "\t${5:case2} = ${6:1}",
+      "}"
+    ],
+    "description": "Define an enum with raw values"
+  },
+  "Flags Enum": {
+    "prefix": "flags",
+    "body": [
+      "@flags",
+      "enum ${1:Name}: ${2:UInt32} {",
+      "\t${3:flag1} = ${4:1}",
+      "\t${5:flag2} = ${6:2}",
+      "}"
+    ],
+    "description": "Define a flags enum"
+  },
+  "Union": {
+    "prefix": "union",
+    "body": [
+      "union ${1:Name} {",
+      "\t${2:case1}(${3:Type1})",
+      "\t${4:case2}",
+      "}"
+    ],
+    "description": "Define a union"
+  },
+  "Interface": {
+    "prefix": "interface",
+    "body": [
+      "interface ${1:Name} {",
+      "\tfunc ${2:method}(${3:params}) -> ${4:ReturnType}",
+      "}"
+    ],
+    "description": "Define an interface"
+  },
+  "Struct Implements Interface": {
+    "prefix": "implements",
+    "body": [
+      "struct ${1:Name} implements ${2:Interface} {",
+      "\tfunc ${3:method}(${4:params}) -> ${5:ReturnType} {",
+      "\t\t${6:// implementation}",
+      "\t}",
+      "}"
+    ],
+    "description": "Define a struct that implements an interface"
+  },
+  "Struct Extends Base": {
+    "prefix": "extends",
+    "body": [
+      "struct ${1:Name} extends ${2:Base} {",
+      "\toverride func ${3:method}(${4:params}) -> ${5:ReturnType} {",
+      "\t\t${6:return super.${3:method}()}",
+      "\t}",
+      "}"
+    ],
+    "description": "Define a struct that extends an open base struct"
+  },
+  "Extension": {
+    "prefix": "extension",
+    "body": [
+      "extension ${1:TypeName} {",
+      "\t${2:// methods and properties}",
+      "}"
+    ],
+    "description": "Define an extension"
+  },
+  "Static Scope": {
+    "prefix": "staticscope",
+    "body": [
+      "static ${1:ScopeName} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a static scope"
+  },
+  "Literal Suffix": {
+    "prefix": "literal",
+    "body": [
+      "extension ${1:Float} {",
+      "\tliteral ${2:suffix}: ${3:ReturnType} => ${4:expression}",
+      "}"
+    ],
+    "description": "Define a custom literal suffix"
+  },
+  "Type Alias": {
+    "prefix": "alias",
+    "body": [
+      "alias ${1:NewName} = ${2:ExistingType}"
+    ],
+    "description": "Define a type alias"
+  },
+  "Callback Type Alias": {
+    "prefix": "aliascb",
+    "body": [
+      "alias ${1:CallbackName} = (${2:params}) -> ${3:Void}"
+    ],
+    "description": "Define a function type alias for a callback"
+  },
+  "Distinct Type": {
+    "prefix": "distinct",
+    "body": [
+      "distinct ${1:NewType} = ${2:BaseType}"
+    ],
+    "description": "Define a distinct type"
+  },
+  "Type": {
+    "prefix": "type",
+    "body": [
+      "type ${1:NewType} = ${2:ExistingType}"
+    ],
+    "description": "Define a type"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2:// body}",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If-Else Statement": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2:// if body}",
+      "} else {",
+      "\t${3:// else body}",
+      "}"
+    ],
+    "description": "If-else statement"
+  },
+  "If Let Statement": {
+    "prefix": "iflet",
+    "body": [
+      "if let ${1:name} = ${2:optionalValue} {",
+      "\t${3:// body}",
+      "}"
+    ],
+    "description": "Optional binding if statement"
+  },
+  "Guard Statement": {
+    "prefix": "guard",
+    "body": [
+      "guard ${1:condition} else {",
+      "\t${2:return}",
+      "}"
+    ],
+    "description": "Guard statement"
+  },
+  "Guard Let Statement": {
+    "prefix": "guardlet",
+    "body": [
+      "guard let ${1:name} = ${2:optionalValue} else {",
+      "\t${3:return}",
+      "}"
+    ],
+    "description": "Optional binding guard statement"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t${2:// body}",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:collection} {",
+      "\t${3:// body}",
+      "}"
+    ],
+    "description": "For-in loop"
+  },
+  "For Loop with Range": {
+    "prefix": "forrange",
+    "body": [
+      "for ${1:i} in ${2:0}..${3:10} {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "For loop with range"
+  },
+  "Loop": {
+    "prefix": "loop",
+    "body": [
+      "loop {",
+      "\t${1:// body}",
+      "\tif ${2:condition} {",
+      "\t\tbreak",
+      "\t}",
+      "}"
+    ],
+    "description": "Infinite loop with break condition"
+  },
+  "Defer Statement": {
+    "prefix": "defer",
+    "body": [
+      "defer ${1:cleanup()}"
+    ],
+    "description": "Run cleanup when the current scope exits"
+  },
+  "Match Expression": {
+    "prefix": "match",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:pattern1} => ${3:result1}",
+      "\t${4:pattern2} => ${5:result2}",
+      "}"
+    ],
+    "description": "Match expression"
+  },
+  "Throwing Function": {
+    "prefix": "throws",
+    "body": [
+      "func ${1:name}(${2:params}) throws(${3:ErrorType}) -> ${4:ReturnType} {",
+      "\t${5:// body}",
+      "}"
+    ],
+    "description": "Define a throwing function"
+  },
+  "Try-Catch": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "\t${1:// throwing work}",
+      "}",
+      "catch {",
+      "\t${2:// handle error}",
+      "}"
+    ],
+    "description": "Handle throwing code"
+  },
+  "Throw Statement": {
+    "prefix": "throw",
+    "body": [
+      "throw ${1:error}"
+    ],
+    "description": "Throw an error value"
+  },
+  "Let Variable": {
+    "prefix": "let",
+    "body": [
+      "let ${1:name}: ${2:Type} = ${3:value}"
+    ],
+    "description": "Define an immutable variable"
+  },
+  "Var Variable": {
+    "prefix": "var",
+    "body": [
+      "var ${1:name}: ${2:Type} = ${3:value}"
+    ],
+    "description": "Define a mutable variable"
+  },
+  "Const Variable": {
+    "prefix": "const",
+    "body": [
+      "const ${1:NAME}: ${2:Type} = ${3:value}"
+    ],
+    "description": "Define a compile-time constant"
+  },
+  "Property with Getter": {
+    "prefix": "propget",
+    "body": [
+      "${1:name}: ${2:Type} {",
+      "\tget => ${3:expression}",
+      "}"
+    ],
+    "description": "Define a property with getter"
+  },
+  "Property with Getter and Setter": {
+    "prefix": "propgetset",
+    "body": [
+      "${1:name}: ${2:Type} {",
+      "\tget => ${3:_field}",
+      "\tset => ${3:_field} = value",
+      "}"
+    ],
+    "description": "Define a property with getter and setter"
+  },
+  "Method": {
+    "prefix": "method",
+    "body": [
+      "func ${1:name}(${2:params}) -> ${3:ReturnType} {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "Define a method"
+  },
+  "Static Method": {
+    "prefix": "static",
+    "body": [
+      "static func ${1:name}(${2:params}) -> ${3:ReturnType} {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "Define a static method"
+  },
+  "Mutating Method": {
+    "prefix": "mutating",
+    "body": [
+      "mutating func ${1:name}(${2:params}) -> ${3:ReturnType} {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "Define a mutating method"
+  },
+  "Override Method": {
+    "prefix": "override",
+    "body": [
+      "override func ${1:name}(${2:params}) -> ${3:ReturnType} {",
+      "\t${4:// body}",
+      "}"
+    ],
+    "description": "Override an open method"
+  },
+  "Initializer": {
+    "prefix": "init",
+    "body": [
+      "init(${1:params}) {",
+      "\t${2:// initialization}",
+      "}"
+    ],
+    "description": "Define an initializer"
+  },
+  "Finalizer": {
+    "prefix": "final",
+    "body": [
+      "final() {",
+      "\t${1:// cleanup}",
+      "}"
+    ],
+    "description": "Define a finalizer"
+  },
+  "Lambda": {
+    "prefix": "lambda",
+    "body": [
+      "(${1:params}) -> ${2:ReturnType} { ${3:body} }"
+    ],
+    "description": "Define a lambda expression"
+  },
+  "Attribute": {
+    "prefix": "attr",
+    "body": [
+      "@${1:attribute}",
+      "${2:declaration}"
+    ],
+    "description": "Add an attribute"
+  },
+  "Platform Attribute": {
+    "prefix": "platform",
+    "body": [
+      "@platform(${1:platform})",
+      "${2:declaration}"
+    ],
+    "description": "Add a platform-specific attribute"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": [
+      "import ${1:Module}"
+    ],
+    "description": "Import a module for qualified access (Module.something)"
+  },
+  "Wildcard Import": {
+    "prefix": "importwild",
+    "body": [
+      "import ${1:Module}.*"
+    ],
+    "description": "Import all exported symbols from a module into unqualified scope"
+  },
+  "Sub-scope Import": {
+    "prefix": "importscope",
+    "body": [
+      "import ${1:Module}.${2:SubScope}"
+    ],
+    "description": "Import a specific sub-scope for qualified access (Module.SubScope.something)"
+  },
+  "Sub-scope Wildcard Import": {
+    "prefix": "importscopewild",
+    "body": [
+      "import ${1:Module}.${2:SubScope}.*"
+    ],
+    "description": "Import all members of a sub-scope into unqualified scope"
+  },
+  "Print": {
+    "prefix": "print",
+    "body": [
+      "Console.printLine(${1:message})"
+    ],
+    "description": "Print to console"
+  },
+  "String Interpolation": {
+    "prefix": "interp",
+    "body": [
+      "\"${1:text} \\${${2:variable}}\""
+    ],
+    "description": "String with interpolation"
+  },
+  "Raw String": {
+    "prefix": "rawstr",
+    "body": [
+      "#\"${1:text}\"#"
+    ],
+    "description": "Raw string literal"
+  },
+  "Raw Multiline String": {
+    "prefix": "multistr",
+    "body": [
+      "\"\"\"",
+      "${1:text}",
+      "\"\"\""
+    ],
+    "description": "Raw multiline string literal using triple quotes"
+  },
+  "Builtin Macro": {
+    "prefix": "macro",
+    "body": [
+      "#${1:sizeOf}<${2:Type}>()"
+    ],
+    "description": "Call a built-in macro"
+  },
+  "Assert Macro": {
+    "prefix": "assert",
+    "body": [
+      "#assert(${1:condition}, ${2:message})"
+    ],
+    "description": "Assert with a built-in macro"
+  },
+  "Optional Type": {
+    "prefix": "opt",
+    "body": [
+      "${1:Type}?"
+    ],
+    "description": "Optional type"
+  },
+  "Array Type": {
+    "prefix": "array",
+    "body": [
+      "Array<${1:ElementType}>"
+    ],
+    "description": "Array type"
+  },
+  "Dynamic Array Type": {
+    "prefix": "arraybracket",
+    "body": [
+      "[${1:ElementType}]"
+    ],
+    "description": "Dynamic array shorthand type"
+  },
+  "Inline Array Type": {
+    "prefix": "inlinearray",
+    "body": [
+      "[${1:ElementType}, ${2:Size}]"
+    ],
+    "description": "Fixed-size inline array type"
+  },
+  "Hash Map Type": {
+    "prefix": "hashmap",
+    "body": [
+      "HashMap<${1:Key}, ${2:Value}>"
+    ],
+    "description": "Hash map type"
+  },
+  "Hash Set Type": {
+    "prefix": "hashset",
+    "body": [
+      "HashSet<${1:ElementType}>"
+    ],
+    "description": "Hash set type"
+  },
+  "Make and Dispose": {
+    "prefix": "make",
+    "body": [
+      "let ${1:name} = make ${2:Type}(${3:args})",
+      "defer dispose ${1:name}"
+    ],
+    "description": "Allocate a value and schedule disposal"
+  },
+  "Range": {
+    "prefix": "range",
+    "body": [
+      "${1:start}..${2:end}"
+    ],
+    "description": "Half-open range"
+  },
+  "Inclusive Range": {
+    "prefix": "rangeinc",
+    "body": [
+      "${1:start}..=${2:end}"
+    ],
+    "description": "Inclusive range"
+  }
+}

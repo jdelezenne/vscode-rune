@@ -1,0 +1,227 @@
+{
+  "name": "rune-language",
+  "displayName": "Rune Language",
+  "description": "Complete language support for the Rune programming language",
+  "version": "1.0.0",
+  "publisher": "rune",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jdelezenne/Rune"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Formatters"
+  ],
+  "keywords": [
+    "rune",
+    "programming language",
+    "syntax highlighting"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:rune"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Rune",
+      "properties": {
+        "rune.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Required path to the Rune executable (e.g., './Binaries/Darwin/Debug/Rune/rune')."
+        },
+        "rune.runInTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run Rune programs in the integrated terminal"
+        },
+        "rune.modulePath": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional directories containing dependency module interfaces, appended after the modules folder next to the Rune executable."
+        },
+        "rune.backend": {
+          "type": "string",
+          "enum": [
+            "vm",
+            "c",
+            "llvm"
+          ],
+          "default": "vm",
+          "description": "Backend used by Rune run/debug commands from the extension. Use vm for .runemodule execution and VM debug metadata."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "rune.runFile",
+        "title": "Run Rune File",
+        "category": "Rune",
+        "icon": "$(play)"
+      },
+      {
+        "command": "rune.debugCurrentFile",
+        "title": "Debug Current Rune File",
+        "category": "Rune",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "rune.configureExecutablePath",
+        "title": "Configure Rune Executable Path",
+        "category": "Rune",
+        "icon": "$(gear)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "rune.runFile",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorLangId == rune"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "rune.runFile",
+          "when": "resourceLangId == rune",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/run": [
+        {
+          "command": "rune.runFile",
+          "when": "resourceLangId == rune"
+        }
+      ]
+    },
+    "breakpoints": [
+      {
+        "language": "rune"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "rune",
+        "label": "Rune",
+        "languages": [
+          "rune"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Rune source file to run",
+                "default": "${file}"
+              },
+              "executablePath": {
+                "type": "string",
+                "description": "Path to the Rune executable. Uses rune.executablePath when omitted.",
+                "default": "${config:rune.executablePath}"
+              },
+              "backend": {
+                "type": "string",
+                "enum": [
+                  "vm",
+                  "c",
+                  "llvm"
+                ],
+                "description": "Backend used when launching Rune from this debug configuration.",
+                "default": "${config:rune.backend}"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Stop at the first source line before running.",
+                "default": false
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Working directory for the Rune process.",
+                "default": "${workspaceFolder}"
+              },
+              "modulePath": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Additional module paths for this launch, appended after the modules folder next to the Rune executable."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "rune",
+            "request": "launch",
+            "name": "Run Rune File",
+            "program": "${file}",
+            "executablePath": "${config:rune.executablePath}",
+            "backend": "${config:rune.backend}",
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false
+          }
+        ]
+      }
+    ],
+    "languages": [
+      {
+        "id": "rune",
+        "aliases": [
+          "Rune",
+          "rune"
+        ],
+        "extensions": [
+          ".rune"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rune",
+        "scopeName": "source.rune",
+        "path": "./syntaxes/rune.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rune",
+        "path": "./snippets/rune.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Rune Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/rune-dark.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.9.1",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

@@ -1,0 +1,586 @@
+// Comprehensive Rune Language Test File
+// This file demonstrates all major features of the Rune language
+
+//region Imports
+
+import Standard.*
+import Standard.Console
+import Standard.Math.*
+
+let myGlobal: Int = 10
+
+//endregion
+
+//region Type Aliases and Distinct Types
+
+alias Counter = UInt32
+alias Temperature = Float64
+
+distinct UserId = Int64
+distinct Email = String
+
+//endregion
+
+//region Constants
+
+const PI: Float64 = 3.14159265359
+const MAX_USERS: Int = 1000
+
+//endregion
+
+//region Enums
+
+// Simple enum
+union Direction {
+    north
+    south
+    east
+    west
+}
+
+// Enum with raw values
+enum HTTPStatus: Int32 {
+    ok = 200
+    notFound = 404
+    serverError = 500
+}
+
+// Flags enum
+@flags
+enum FilePermissions: UInt32 {
+    read = 1
+    write = 2
+    execute = 4
+}
+
+//endregion
+
+//region Unions (Tagged Unions)
+
+union Result<T, E> {
+    success(value: T)
+    error(err: E)
+}
+
+union UserAction {
+    login(username: String, password: String)
+    logout
+    updateProfile(name: String, email: String)
+    deleteAccount
+}
+
+union Option<T> {
+    some(value: T)
+    none
+}
+
+//endregion
+
+//region Interfaces
+
+interface Drawable {
+    func draw()
+}
+
+interface Shape {
+    func area() -> Float64
+    func perimeter() -> Float64
+}
+
+interface Comparable<T> {
+    func compareTo(other: T) -> Int
+}
+
+//endregion
+
+//region Structs
+
+// Simple struct
+struct Point {
+    var x: Float64
+    var y: Float64
+}
+
+// Generic struct
+struct Box<T> {
+    var value: T
+
+    func get() -> T {
+        return value
+    }
+
+    mutating func set(newValue: T) {
+        value = newValue
+    }
+}
+
+// Struct with methods
+struct Rectangle {
+    var width: Float64
+    var height: Float64
+
+    // Initializer
+    init(width: Float64, height: Float64) {
+        self.width = width
+        self.height = height
+    }
+
+    // Method
+    func area() -> Float64 {
+        return width * height
+    }
+
+    // Static method
+    static func square(size: Float64) -> Rectangle {
+        return Rectangle(width: size, height: size)
+    }
+
+    // Mutating method
+    mutating func scale(factor: Float64) {
+        width = width * factor
+        height = height * factor
+    }
+}
+
+// Struct with computed properties
+struct Circle {
+    var _radius: Float64
+
+    radius: Float64 {
+        get => _radius
+        set => _radius = newValue
+    }
+
+    area: Float64 {
+        get => PI * _radius * _radius
+    }
+
+    circumference: Float64 {
+        get => 2.0 * PI * _radius
+    }
+}
+
+//endregion
+
+//region Extensions
+
+extension Point {
+    func distanceFromOrigin() -> Float64 {
+        return Math.sqrt(x * x + y * y)
+    }
+
+    func distanceTo(other: Point) -> Float64 {
+        let dx = x - other.x
+        let dy = y - other.y
+        return Math.sqrt(dx * dx + dy * dy)
+    }
+}
+
+extension Int {
+    func isEven() -> Bool {
+        return self % 2 == 0
+    }
+
+    func isOdd() -> Bool {
+        return self % 2 != 0
+    }
+
+    func factorial() -> Int {
+        if self <= 1 {
+            return 1
+        }
+
+        return self * (self - 1).factorial()
+    }
+}
+
+extension String {
+    func reversed() -> String {
+        // Implementation would reverse the string
+        return self
+    }
+}
+
+//endregion
+
+//region Attributes
+
+@platform(windows)
+func getWindowsVersion() -> String {
+    return "Windows 11"
+}
+
+@platform(linux)
+func getLinuxVersion() -> String {
+    return "Linux 5.15"
+}
+
+@target(DEBUG)
+func debugLog(message: String) {
+    Console.printLine("[DEBUG] ${message}")
+}
+
+//endregion
+
+//region Functions
+
+// Simple function
+func add(a: Int, b: Int) -> Int {
+    return a + b
+}
+
+// Function with multiple parameters
+func greet(name: String, age: Int) -> String {
+    return "Hello, ${name}! You are ${age} years old."
+}
+
+// Generic function
+func swap<T>(a: T, b: T) -> (first: T, second: T) {
+    return (second: a, first: b)
+}
+
+// Recursive function
+func fibonacci(n: Int) -> Int {
+    if n <= 1 {
+        return n
+    }
+
+    return fibonacci(n - 1) + fibonacci(n - 2)
+}
+
+// Function with lambda parameter
+alias IntBinaryOperation = (Int, Int) -> Int
+
+func applyOperation(x: Int, y: Int, op: IntBinaryOperation) -> Int {
+    return op(x, y)
+}
+
+//endregion
+
+//region Control Flow
+
+func demonstrateControlFlow() {
+    // If statement
+    let x = 10
+    if x > 5 {
+        Console.printLine("x is greater than 5")
+    } else if x > 0 {
+        Console.printLine("x is positive")
+    } else {
+        Console.printLine("x is non-positive")
+    }
+
+    // Optional binding
+    let maybeName: String? = "Rune"
+    if let name = maybeName {
+        Console.printLine("Hello, ${name}")
+    }
+
+    guard x > 0 else {
+        return
+    }
+
+    guard let name = maybeName else {
+        return
+    }
+    Console.printLine(name)
+
+    // While loop
+    var counter = 0
+    while counter < 5 {
+        Console.printLine("Counter: ${counter}")
+        counter = counter + 1
+    }
+
+    // For loop with range
+    for i in 0..10 {
+        Console.printLine("Index: ${i}")
+    }
+
+    // For loop with inclusive range
+    for i in 0..=10 {
+        Console.printLine("Index (inclusive): ${i}")
+    }
+
+    // Infinite loop with break
+    var running = true
+    loop {
+        if not running {
+            break
+        }
+        running = false
+    }
+
+    // Match expression
+    let direction = Direction.north
+    match direction {
+        .north => Console.printLine("Going north")
+        .south => Console.printLine("Going south")
+        .east => Console.printLine("Going east")
+        .west => Console.printLine("Going west")
+    }
+
+    // Match with union
+    let result: Result<Int, String> = .success(value: 42)
+    match result {
+        .success(value) => Console.printLine("Success: ${value}")
+        .error(err) => Console.printLine("Error: ${err}")
+    }
+}
+
+//endregion
+
+//region String Features
+
+func demonstrateStrings() {
+    // Regular string
+    let simple = "Hello, World!"
+
+    // String interpolation
+    let name = "Rune"
+    let version = 1
+    let interpolated = "Welcome to ${name} ${version}.0!"
+
+    // Raw multiline string
+    let multiline = """
+        This is a multiline string.
+        It can span multiple lines and keeps \n literally.
+        Indentation is preserved.
+        """
+
+    // Raw string (no escape processing)
+    let path = #"/Users/name/Documents"#
+    let regex = #"^\d{3}-\d{2}-\d{4}$"#
+}
+
+//endregion
+
+//region Macros
+
+func demonstrateMacros() {
+    let intSize = #sizeOf<Int>()
+    let intAlignment = #alignmentOf<Int>()
+    let intName = #nameOf<Int>()
+    #assert(intSize >= intAlignment, "Int size should cover alignment")
+    #printLn("Macro inspected ${intName}")
+}
+
+//endregion
+
+//region Numeric Literals
+
+func demonstrateNumbers() {
+    // Decimal with underscores
+    let million = 1_000_000
+    let billion = 1_000_000_000
+
+    // Hexadecimal
+    let hexColor = 0xFF0000
+    let hexValue = 0xDEADBEEF
+
+    // Binary
+    let binaryFlags = 0b1010_1111
+    let bitMask = 0b1111_0000
+
+    // Octal
+    let fileMode = 0o755
+    let octalValue = 0o644
+
+    // Floating point
+    let pi = 3.14159
+    let scientific = 1.5e10
+    let negExp = 2.5e-5
+    let leadingDot = .5
+
+    // Hexadecimal floating point
+    let hexFloat = 0x1.8p3  // 12.0
+}
+
+//endregion
+
+//region Operators
+
+func demonstrateOperators() {
+    // Arithmetic operators
+    let sum = 10 + 5
+    let diff = 10 - 5
+    let product = 10 * 5
+    let quotient = 10 / 5
+    let remainder = 10 % 3
+
+    // Comparison operators
+    let equal = 10 == 10
+    let notEqual = 10 != 5
+    let lessThan = 5 < 10
+    let lessOrEqual = 5 <= 10
+    let greaterThan = 10 > 5
+    let greaterOrEqual = 10 >= 5
+    let spaceship = 10 <=> 5
+
+    // Logical operators
+    let andResult = true and false
+    let orResult = true or false
+    let notResult = not true
+
+    // Alternative logical operators
+    let andSymbol = true && false
+    let orSymbol = true || false
+    let notSymbol = !true
+
+    // Bitwise operators
+    let bitwiseAnd = 0b1010 & 0b1100
+    let bitwiseOr = 0b1010 | 0b1100
+    let bitwiseXor = 0b1010 ^ 0b1100
+    let bitwiseNot = ~0b1010
+    let leftShift = 0b0001 << 2
+    let rightShift = 0b1000 >> 2
+
+    // Compound assignment
+    var value = 10
+    value += 5
+    value -= 2
+    value *= 3
+    value /= 2
+    value %= 3
+    value &= 0xFF
+    value |= 0x0F
+    value ^= 0xF0
+    value <<= 1
+    value >>= 1
+
+    // Range operators
+    let exclusiveRange = 0..10
+    let inclusiveRange = 0..=10
+}
+
+//endregion
+
+//region Option Types
+
+func demonstrateOptionTypes() {
+    // Option type with Some
+    let value1: Option<Int> = Option.some(value: 42)
+
+    // Option type with None
+    let value2: Option<Int> = Option.none
+
+    // Sugar syntax
+    let value3: Int? = 42
+    let value4: Int? = nil
+
+    // Matching on option
+    match value1 {
+        .some(v) => Console.printLine("Value: ${v}")
+        .none => Console.printLine("No value")
+    }
+}
+
+//endregion
+
+//region Lambda Expressions
+
+func demonstrateLambdas() {
+    // Simple lambda
+    let add: IntBinaryOperation = (x: Int, y: Int) -> Int {
+        return x + y
+    }
+
+    // Short lambda
+    let multiply: IntBinaryOperation = (x: Int, y: Int) -> x * y
+
+    // Using lambda with higher-order function
+    let result = applyOperation(10, 5, add)
+
+    // Lambda capturing variables
+    let factor = 10
+    let scale: (Int) -> Int = (x: Int) -> x * factor
+}
+
+//endregion
+
+//region Nested Functions
+
+func outerFunction(x: Int) -> Int {
+    func innerFunction(x: Int, y: Int) -> Int {
+        return x + y
+    }
+
+    let result = innerFunction(x, 5)
+    return result
+}
+
+//endregion
+
+//region Arrays (inline, dynamic, slice)
+
+func demonstrateArrays() {
+    // Fixed-size inline array, shown inline in debugger as [1, 2, 3, 4, 5]
+    let inlineNumbers: [Int, 5] = [1, 2, 3, 4, 5]
+
+    // Heap-allocated dynamic array
+    var dynamicNumbers: Array<Int> = [10, 20, 30, 40, 50]
+
+    // Slice view over dynamic storage (no copy)
+    let sliceView: Slice<Int> = dynamicNumbers[1..4]
+
+    // Large array: debugger expands first 16 elements, pages the rest on demand
+    var largeArray: Array<Int> = Array<Int>()
+    for i in 0..50 {
+        largeArray.append(element: i)
+    }
+
+    // Set a breakpoint on the next line to inspect array locals in the debugger
+    let arrayDemoAnchor = inlineNumbers[0] + dynamicNumbers[2] + sliceView[0] + largeArray[25]
+    Console.printLine("Array demo anchor: ${arrayDemoAnchor}")
+}
+
+//endregion
+
+//region Main Function
+
+func main() -> Int {
+    Console.printLine("=================================")
+    Console.printLine("Rune Language Comprehensive Test")
+    Console.printLine("=================================")
+
+    // Test basic functionality
+    let point = Point(x: 3.0, y: 4.0)
+    Console.printLine("Point distance from origin: ${point.distanceFromOrigin()}")
+
+    let rect = Rectangle(width: 5.0, height: 3.0)
+    Console.printLine("Rectangle area: ${rect.area()}")
+
+    let square = Rectangle.square(size: 4.0)
+    Console.printLine("Square area: ${square.area()}")
+
+    // Test extensions
+    let num = 5
+    Console.printLine("Is ${num} even? ${num.isEven()}")
+    Console.printLine("Factorial of ${num}: ${num.factorial()}")
+
+    // Test control flow
+    demonstrateControlFlow()
+
+    // Test strings
+    demonstrateStrings()
+
+    // Test operators
+    demonstrateOperators()
+
+    // Test option types
+    demonstrateOptionTypes()
+
+    // Test lambdas
+    demonstrateLambdas()
+
+    // Test inline and dynamic arrays (debugger: inline preview + paged expansion)
+    demonstrateArrays()
+
+    Console.printLine("=================================")
+    Console.printLine("All tests completed successfully!")
+    Console.printLine("=================================")
+
+    return 0
+}
+
+//endregion
